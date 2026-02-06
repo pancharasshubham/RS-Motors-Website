@@ -1,15 +1,30 @@
-import { Phone, Mail, MapPin, Clock, ChevronRight, Shield, Wrench, Award } from "lucide-react";
+import { Phone, MapPin, ChevronRight, Shield, Wrench, Award } from "lucide-react";
 import vespaHero from "@/assets/vespa-hero.jpg";
+import { useState, useEffect } from "react";
 
 const HeroSection = () => {
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 20);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
   const scrollToBooking = () => {
     document.getElementById('booking')?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
     <section className="relative min-h-screen bg-hero-gradient overflow-hidden">
-      {/* Navigation */}
-      <nav className="absolute top-0 left-0 right-0 z-20 py-4 px-4 md:px-8">
+      {/* Navigation - Fixed */}
+      <nav className={`fixed top-0 left-0 w-full z-50 py-4 px-4 md:px-8 transition-all duration-300 ${
+        isScrolled 
+          ? 'bg-background/95 backdrop-blur-md shadow-md' 
+          : 'bg-transparent'
+      }`}>
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-2">
             <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center">
