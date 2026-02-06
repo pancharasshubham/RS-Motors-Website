@@ -9,7 +9,7 @@ import StickyMobileCTA from "@/components/StickyMobileCTA";
 
 const Index = () => {
   return (
-    <main className="min-h-screen">
+    <main className="min-h-screen pt-16">
       <HeroSection />
       <AboutSection />
       <ServicesSection />
