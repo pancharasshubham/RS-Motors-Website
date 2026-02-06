@@ -6,7 +6,7 @@ import { validateBookingForm, sanitizeInput } from "@/lib/validation";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 
 // Replace with your Formspree form ID
-const FORMSPREE_ENDPOINT = "https://formspree.io/f/YOUR_FORM_ID";
+const FORMSPREE_ENDPOINT = "https://formspree.io/f/mgolevwe";
 
 const vespaModels = [
   "Vespa VXL 125",
@@ -14,7 +14,7 @@ const vespaModels = [
   "Vespa SXL 125",
   "Vespa SXL 150",
   "Vespa ZX 125",
-  "Vespa Elegante 150"
+  "Vespa Elegante 150",
 ];
 
 const BookingSection = () => {
@@ -23,7 +23,7 @@ const BookingSection = () => {
     phone: "",
     email: "",
     model: "",
-    date: ""
+    date: "",
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -32,7 +32,7 @@ const BookingSection = () => {
   // Rate limiting: 3 submissions per minute
   const { isLimited, remainingAttempts, resetTime, attempt, refresh } = useRateLimit({
     maxAttempts: 3,
-    windowMs: 60000
+    windowMs: 60000,
   });
 
   // Check if Formspree is configured
@@ -54,11 +54,11 @@ const BookingSection = () => {
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
     const sanitizedValue = sanitizeInput(value);
-    setFormData(prev => ({ ...prev, [name]: sanitizedValue }));
-    
+    setFormData((prev) => ({ ...prev, [name]: sanitizedValue }));
+
     // Clear error when user starts typing
     if (errors[name]) {
-      setErrors(prev => ({ ...prev, [name]: "" }));
+      setErrors((prev) => ({ ...prev, [name]: "" }));
     }
   };
 
@@ -70,7 +70,7 @@ const BookingSection = () => {
       toast({
         title: "Too many attempts",
         description: "Please wait a moment before submitting again.",
-        variant: "destructive"
+        variant: "destructive",
       });
       return;
     }
@@ -87,7 +87,7 @@ const BookingSection = () => {
       toast({
         title: "Please fix the errors",
         description: "Some fields need your attention.",
-        variant: "destructive"
+        variant: "destructive",
       });
       return;
     }
@@ -98,7 +98,7 @@ const BookingSection = () => {
     try {
       // If Formspree is not configured, show demo mode
       if (!formspreeConfigured) {
-        await new Promise(resolve => setTimeout(resolve, 1000));
+        await new Promise((resolve) => setTimeout(resolve, 1000));
         toast({
           title: "Demo Mode",
           description: "Formspree not configured. In production, this would submit your booking.",
@@ -111,7 +111,7 @@ const BookingSection = () => {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "Accept": "application/json"
+          Accept: "application/json",
         },
         body: JSON.stringify({
           name: formData.name,
@@ -120,7 +120,7 @@ const BookingSection = () => {
           model: formData.model,
           preferredDate: formData.date,
           _subject: `New Test Ride Booking - ${formData.model}`,
-        })
+        }),
       });
 
       if (!response.ok) {
@@ -138,7 +138,7 @@ const BookingSection = () => {
       toast({
         title: "Submission failed",
         description: "Please try again or contact us directly.",
-        variant: "destructive"
+        variant: "destructive",
       });
     } finally {
       setIsSubmitting(false);
@@ -151,14 +151,14 @@ const BookingSection = () => {
       phone: "",
       email: "",
       model: "",
-      date: ""
+      date: "",
     });
     setErrors({});
   };
 
   const openWhatsApp = () => {
     const message = encodeURIComponent("Hi! I'm interested in booking a Vespa test ride at RS Motor's Kamshet.");
-    window.open(`https://wa.me/917028553371?text=${message}`, '_blank');
+    window.open(`https://wa.me/917028553371?text=${message}`, "_blank");
   };
 
   const getRemainingTime = () => {
@@ -173,9 +173,7 @@ const BookingSection = () => {
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16">
           {/* Form */}
           <div className="card-premium order-2 lg:order-1">
-            <h2 className="heading-section text-foreground mb-2">
-              Book a Test Ride
-            </h2>
+            <h2 className="heading-section text-foreground mb-2">Book a Test Ride</h2>
             <p className="text-muted-foreground mb-8">
               Experience the Vespa difference. Fill in your details and we'll arrange your test ride.
             </p>
@@ -221,7 +219,9 @@ const BookingSection = () => {
                   />
                 </div>
                 {errors.name && (
-                  <p id="name-error" className="mt-1 text-sm text-destructive">{errors.name}</p>
+                  <p id="name-error" className="mt-1 text-sm text-destructive">
+                    {errors.name}
+                  </p>
                 )}
               </div>
 
@@ -247,7 +247,9 @@ const BookingSection = () => {
                   />
                 </div>
                 {errors.phone && (
-                  <p id="phone-error" className="mt-1 text-sm text-destructive">{errors.phone}</p>
+                  <p id="phone-error" className="mt-1 text-sm text-destructive">
+                    {errors.phone}
+                  </p>
                 )}
               </div>
 
@@ -272,7 +274,9 @@ const BookingSection = () => {
                   />
                 </div>
                 {errors.email && (
-                  <p id="email-error" className="mt-1 text-sm text-destructive">{errors.email}</p>
+                  <p id="email-error" className="mt-1 text-sm text-destructive">
+                    {errors.email}
+                  </p>
                 )}
               </div>
 
@@ -294,13 +298,20 @@ const BookingSection = () => {
                   >
                     <option value="">Select a Vespa model</option>
                     {vespaModels.map((model) => (
-                      <option key={model} value={model}>{model}</option>
+                      <option key={model} value={model}>
+                        {model}
+                      </option>
                     ))}
                   </select>
-                  <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none" size={18} />
+                  <ChevronDown
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none"
+                    size={18}
+                  />
                 </div>
                 {errors.model && (
-                  <p id="model-error" className="mt-1 text-sm text-destructive">{errors.model}</p>
+                  <p id="model-error" className="mt-1 text-sm text-destructive">
+                    {errors.model}
+                  </p>
                 )}
               </div>
 
@@ -318,14 +329,16 @@ const BookingSection = () => {
                     required
                     value={formData.date}
                     onChange={handleInputChange}
-                    min={new Date().toISOString().split('T')[0]}
+                    min={new Date().toISOString().split("T")[0]}
                     className={`form-input pl-11 ${errors.date ? "border-destructive focus:ring-destructive/20" : ""}`}
                     aria-invalid={!!errors.date}
                     aria-describedby={errors.date ? "date-error" : undefined}
                   />
                 </div>
                 {errors.date && (
-                  <p id="date-error" className="mt-1 text-sm text-destructive">{errors.date}</p>
+                  <p id="date-error" className="mt-1 text-sm text-destructive">
+                    {errors.date}
+                  </p>
                 )}
               </div>
 
@@ -356,9 +369,7 @@ const BookingSection = () => {
 
           {/* Contact options */}
           <div className="space-y-6 order-1 lg:order-2">
-            <h2 className="heading-section text-foreground">
-              Get in Touch
-            </h2>
+            <h2 className="heading-section text-foreground">Get in Touch</h2>
             <p className="text-body text-muted-foreground">
               Prefer to talk? Reach out to us directly via phone or WhatsApp for instant assistance.
             </p>
@@ -366,8 +377,8 @@ const BookingSection = () => {
             {/* Quick contact cards */}
             <div className="space-y-4">
               {/* Call button */}
-              <a 
-                href="tel:+917028553371" 
+              <a
+                href="tel:+917028553371"
                 className="flex items-center gap-4 p-5 rounded-2xl bg-secondary hover:bg-primary/10 transition-colors group"
               >
                 <div className="w-14 h-14 rounded-2xl bg-primary flex items-center justify-center">
@@ -380,7 +391,7 @@ const BookingSection = () => {
               </a>
 
               {/* WhatsApp button */}
-              <button 
+              <button
                 onClick={openWhatsApp}
                 className="w-full flex items-center gap-4 p-5 rounded-2xl bg-[hsl(var(--whatsapp)/0.1)] hover:bg-[hsl(var(--whatsapp)/0.2)] transition-colors"
               >
