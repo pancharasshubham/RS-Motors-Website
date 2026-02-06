@@ -53,6 +53,13 @@
     --vespa-cream: 40 40% 96%;
     --vespa-coral: 12 70% 55%;
     --vespa-charcoal: 220 20% 20%;
+    
+    /* WhatsApp brand color */
+    --whatsapp: 142 70% 49%;
+    
+    /* Warning state */
+    --warning: 38 92% 50%;
+    --warning-foreground: 38 92% 20%;
     --vespa-gold: 38 70% 50%;
 
     /* Gradients */
