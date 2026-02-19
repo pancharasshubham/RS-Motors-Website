@@ -1,73 +1,119 @@
-# Welcome to your Lovable project
+# RS Motor's – Vespa Showroom Landing Page
 
-## Project info
+Official landing page for **RS Motor's**, an authorized Vespa showroom in India.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+This website is designed to generate test ride bookings and service inquiries through a clean, conversion-focused interface.
 
-## How can I edit this code?
+---
 
-There are several ways of editing your application.
+## 🚀 Tech Stack
 
-**Use Lovable**
+- Vite
+- React
+- TypeScript
+- Tailwind CSS
+- shadcn-ui
+- Formspree (for booking form submissions)
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+---
 
-Changes made via Lovable will be committed automatically to this repo.
+## 📌 Features
 
-**Use your preferred IDE**
+- Modern premium UI inspired by Vespa aesthetics
+- Fully responsive (mobile-first design)
+- Fixed navigation bar
+- SEO-optimized structure
+- Optimized image loading
+- Sticky CTA button
+- Booking form integration using Formspree
+- Email notifications sent directly to showroom
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+---
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+## 📝 Booking System
 
-Follow these steps:
+This project does **not include a custom backend**.
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+The booking form is handled via:
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+**Formspree.io**
 
-# Step 3: Install the necessary dependencies.
-npm i
+When a user submits the form:
+- Customer details are securely processed by Formspree
+- An email notification is sent to the showroom
+- No database is maintained in this project
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+This approach keeps the infrastructure simple and maintenance-free.
+
+---
+
+## 📂 Project Structure
+
+src/
+├── components/
+├── pages/
+├── assets/
+├── hooks/
+└── App.tsx
+
+---
+
+## ⚙️ Setup & Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/YOUR_USERNAME/rs-motors-vespa-website.git
+cd rs-motors-vespa-website
+```
+
+Install dependencies:
+```bash
+npm install
+```
+
+Run development server:
+```bash
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+Build for production:
+```bash
+npm run build
+```
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+Preview production build:
+```bash
+npm run preview
+```
 
-**Use GitHub Codespaces**
+🌐 Deployment
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+This project can be deployed on:
 
-## What technologies are used for this project?
+- Vercel
+- Netlify
+- Render (static)
+- Any static hosting provider
+- No backend server required.
 
-This project is built with:
+🎯 Project Goal
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+- Primary Objective:
+- Generate high-quality test ride bookings
+- Improve local SEO visibility
+- Maintain a fast-loading, lightweight web presence
 
-## How can I deploy this project?
+📈 SEO Focus
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+- Proper semantic HTML structure
+- Single H1 tag
+- Local business optimization
+- Mobile performance optimization
+- Clean URL structure
 
-## Can I connect a custom domain to my Lovable project?
+📄 License
 
-Yes, you can!
+- This project is created for RS Motor's showroom.
+- All branding and content belong to the respective business.
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
