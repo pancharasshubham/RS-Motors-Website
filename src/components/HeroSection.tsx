@@ -69,12 +69,10 @@ const HeroSection = () => {
                 <ChevronRight size={20} />
               </button>
               <a 
-                href="#" 
+                href="/vespa_brochure.pdf" 
                 className="btn-secondary"
-                onClick={(e) => {
-                  e.preventDefault();
-                  alert('Brochure download coming soon!');
-                }}
+                target="_blank"
+                rel="noopener noreferrer"
               >
                 Download Brochure
               </a>

@@ -11,8 +11,12 @@ const FooterSection = () => {
   const vespaModels = [
     "Vespa VXL 125",
     "Vespa VXL 150",
-    "Vespa SXL 125",
-    "Vespa SXL 150"
+    "Vespa Tech 125",
+    "Vespa Tech 150",
+    "Vespa Qala 125",
+    "Vespa Qala 150",
+    "Vespa S 125",
+    "Vespa S 150",
   ];
 
   return (

@@ -5,7 +5,7 @@ const ServicesSection = () => {
     {
       icon: Bike,
       title: "Vespa Sales",
-      description: "Explore the complete range of Vespa scooters including VXL, SXL, ZX, and Elegante models. Experience Italian craftsmanship with modern technology.",
+      description: "Explore the complete range of Vespa scooters including VXL, Vespa Tech, Vespa Qala,Vespa S and Elegante models. Experience Italian craftsmanship with modern technology.",
       features: ["Latest models", "Multiple colors", "Easy EMI options"]
     },
     {
