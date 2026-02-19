@@ -48,14 +48,20 @@ This approach keeps the infrastructure simple and maintenance-free.
 ---
 
 ## 📂 Project Structure
+```bash
+## 📂 Project Structure
 
+<pre>
 src/
-├── components/
-├── pages/
-├── assets/
-├── hooks/
-└── App.tsx
+├── components/     # Reusable UI components (Navbar, Footer, UI elements)
+├── pages/          # Landing page sections
+├── assets/         # Images and static media
+├── hooks/          # Custom React hooks
+├── App.tsx         # Root component
+└── main.tsx        # Entry point
+</pre>
 
+```
 ---
 
 ## ⚙️ Setup & Installation
